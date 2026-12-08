@@ -1,0 +1,56 @@
+[package]
+name = "pomodoro"
+version = "1.0.0"
+description = "Orbit — a focused, low-footprint Pomodoro timer for macOS and Windows"
+authors = ["Orbit Contributors"]
+license = "GPL-3.0-only"
+edition = "2024"
+rust-version = "1.92"
+readme = "../README.md"
+
+[lib]
+name = "orbit_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "pomodoro"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+# Core framework: tray-icon is required for the system tray, macos-private-api
+# enables transparent window backgrounds on macOS.
+tauri = { version = "2.13.0", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-autostart = "2.7.0"
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-log = "2.10.2"
+tauri-plugin-notification = "2.8.1"
+tauri-plugin-single-instance = "2.5.5"
+
+chrono = { version = "0.4.45", features = ["serde"] }
+log = "0.4.35"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+
+[target.'cfg(windows)'.dependencies]
+# A single SetWindowPos per animation frame keeps size and position atomic
+# (two separate tao calls make the window shimmer left/right while morphing).
+windows-sys = { version = "0.61", features = ["Win32_UI_WindowsAndMessaging"] }
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = "warn"
+explicit_iter_loop = "warn"
+redundant_clone = "warn"
+
+# Optimize release builds for a small, fast binary.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

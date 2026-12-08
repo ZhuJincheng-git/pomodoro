@@ -1,0 +1,101 @@
+/* ============================================================================
+   Orbit design tokens
+   Ported from the reference design (pomodoro.html). All colours, radii, easing
+   curves and shadows live here so components never hard-code visual values.
+   ========================================================================== */
+
+:root {
+  /* Surfaces ------------------------------------------------------------- */
+  --canvas: #f4f1ea;
+  --canvas-mini: #e9e5dc;
+  --surface: #fbfaf6;
+  --line: #d5d1c8;
+  --stage: #cbc6bc;
+  --stage-2: #d8d4cb;
+  --stage-ink: #8a8579;
+
+  /* Ink ------------------------------------------------------------------ */
+  --ink: #202421;
+  --ink-muted: #7a8078;
+
+  /* Accents -------------------------------------------------------------- */
+  --voltage: #f05a47;
+  --on-voltage: #fff9f2;
+  --halo: rgba(240, 90, 71, 0.28);
+  --success: #6d9b72;
+  --brk: #4e8fd9;
+  --brk-halo: rgba(78, 143, 217, 0.28);
+
+  --voltage-hover: #e2503e;
+  --brk-hover: #3f7ec7;
+
+  /* Shadows are reserved for floating surfaces (dropdowns, toasts, modals);
+     the window card itself is flat and has no drop shadow. */
+  --shadow-pop: 0 16px 40px rgba(32, 36, 33, 0.18);
+
+  /* Scrollbars */
+  --scroll-thumb: rgba(32, 36, 33, 0.2);
+  --scroll-thumb-hover: rgba(32, 36, 33, 0.4);
+
+  /* Shape ---------------------------------------------------------------- */
+  --rh: 12px; /* unified hover radius */
+  --radius-window: 26px;
+  --radius-mini: 20px;
+  --radius-pop: 18px;
+
+  /* Motion --------------------------------------------------------------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-med: 260ms;
+  --dur-slow: 420ms;
+
+  /* Typography ----------------------------------------------------------- */
+  --font-sans:
+    'Inter', 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+
+html[data-theme='midnight'] {
+  --canvas: #202421;
+  --canvas-mini: #181b19;
+  --surface: #2a2e2a;
+  --line: #4c524b;
+  --ink: #f4f1ea;
+  --ink-muted: #a9aea6;
+  --voltage: #f05a47;
+  --on-voltage: #fff9f2;
+  --success: #6d9b72;
+  --brk: #7aaeef;
+  --brk-halo: rgba(122, 174, 239, 0.3);
+  --stage: #111312;
+  --stage-2: #1b1e1c;
+  --stage-ink: #5e645d;
+  --halo: rgba(240, 90, 71, 0.28);
+  --voltage-hover: #e2503e;
+  --brk-hover: #5e9be0;
+  --shadow-pop: 0 20px 48px rgba(0, 0, 0, 0.5);
+
+  --scroll-thumb: rgba(244, 241, 234, 0.22);
+  --scroll-thumb-hover: rgba(244, 241, 234, 0.42);
+}
+
+html[data-theme='graphite'] {
+  --canvas: #ecebe7;
+  --canvas-mini: #e1dfda;
+  --surface: #f7f6f3;
+  --line: #cfd2d3;
+  --ink: #23262a;
+  --ink-muted: #7b8085;
+  --voltage: #f05a47;
+  --on-voltage: #fff9f2;
+  --success: #6d9b72;
+  --brk: #4e8fd9;
+  --stage: #d2d0cc;
+  --stage-2: #dedcd8;
+  --stage-ink: #8b8985;
+  --halo: rgba(240, 90, 71, 0.28);
+  --brk-halo: rgba(78, 143, 217, 0.28);
+  --scroll-thumb: rgba(35, 38, 42, 0.2);
+  --scroll-thumb-hover: rgba(35, 38, 42, 0.4);
+}

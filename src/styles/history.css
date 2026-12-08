@@ -1,0 +1,185 @@
+/* ============================================================================
+   History view: summary cells, the quiet seven day chart and the recent list.
+   ========================================================================== */
+
+.hgrid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hgrid-main,
+.hgrid-side {
+  min-width: 0;
+}
+
+/* Summary strip ------------------------------------------------------------ */
+
+.summary {
+  display: flex;
+  gap: 12px;
+  padding: 8px 12px 18px;
+}
+
+.cell {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.cell b {
+  display: block;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell small {
+  margin-left: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.cell span {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+/* Seven day chart ---------------------------------------------------------- */
+
+.chart {
+  /* Bars are sized as a fraction of this height, so it stays defined. */
+  --chart-h: clamp(48px, 12cqh, 80px);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(4px, 1.4cqw, 14px);
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.day-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.day {
+  width: 100%;
+  height: var(--chart-h);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+
+.bar {
+  flex: none;
+  width: 5px;
+  border-radius: 9999px;
+  background: var(--voltage);
+  transition: height var(--dur-med) var(--ease);
+}
+
+.bar.brk {
+  background: var(--success);
+}
+
+.day-label {
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* Recent sessions ---------------------------------------------------------- */
+
+.sessions {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.s-item {
+  position: relative;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: var(--rh);
+  font-size: 12px;
+  transition: background var(--dur-fast) ease;
+}
+
+.s-item::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.s-item:last-child::after {
+  display: none;
+}
+
+.s-item:hover {
+  background: var(--surface);
+}
+
+.s-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--voltage);
+}
+
+.s-dot.brk {
+  background: var(--success);
+}
+
+.s-item .t {
+  flex: 1;
+  min-width: 0;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.s-item .w {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Two columns when the card is wide enough. */
+@container (min-width: 900px) {
+  .hgrid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    column-gap: clamp(32px, 5cqw, 56px);
+    align-items: start;
+  }
+}

@@ -1,0 +1,10 @@
+# 关闭自建 issue 模板，引导用户选择 Bug / Feature 模板。
+blank_issues_enabled: false
+
+# contact_links 需要仓库的绝对 URL（例如 GitHub Discussions、私密安全通告页面）。
+# 仓库在 GitHub 上发布并确认仓库地址后，请在此补充，例如：
+#
+# contact_links:
+#   - name: Report a security vulnerability
+#     url: https://github.com/<owner>/<repo>/security/advisories/new
+#     about: 请勿通过公开 issue 披露安全问题

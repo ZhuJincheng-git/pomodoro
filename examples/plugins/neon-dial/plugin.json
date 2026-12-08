@@ -1,0 +1,22 @@
+{
+  "id": "example.neon-dial",
+  "name": "Neon dial",
+  "description": "A high-contrast neon palette for the timer dial.",
+  "version": "1.0.0",
+  "author": "Orbit Contributors",
+  "kind": "dial",
+  "dial": {
+    "progress": "#00f5d4",
+    "break": "#ff4d6d",
+    "track": "#1b263b",
+    "ink": "#e0fbfc",
+    "background": "#0b132b"
+  },
+  "settings": [
+    { "key": "progress", "type": "color", "icon": "palette", "default": "#00f5d4" },
+    { "key": "break", "type": "color", "icon": "palette", "default": "#ff4d6d" },
+    { "key": "track", "type": "color", "icon": "palette", "default": "#1b263b" },
+    { "key": "ink", "type": "color", "icon": "palette", "default": "#e0fbfc" },
+    { "key": "background", "type": "color", "icon": "palette", "default": "#0b132b" }
+  ]
+}

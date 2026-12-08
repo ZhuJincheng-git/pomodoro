@@ -1,0 +1,34 @@
+{
+  "id": "example.rain-noise",
+  "name": "Rain noise",
+  "description": "Soft pink noise for a rainy focus session.",
+  "version": "1.0.0",
+  "author": "Orbit Contributors",
+  "kind": "ambient",
+  "ambient": {
+    "noise": "pink",
+    "volume": 0.4
+  },
+  "settings": [
+    {
+      "key": "noise",
+      "type": "select",
+      "icon": "waves",
+      "default": "pink",
+      "options": [
+        { "value": "white", "label": "White noise", "icon": "waves" },
+        { "value": "pink", "label": "Pink noise", "icon": "waves" },
+        { "value": "brown", "label": "Brown noise", "icon": "waves" }
+      ]
+    },
+    {
+      "key": "volume",
+      "type": "number",
+      "icon": "volume",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    }
+  ]
+}

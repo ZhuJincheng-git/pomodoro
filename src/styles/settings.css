@@ -1,0 +1,113 @@
+/* ============================================================================
+   Settings view: only the small tweaks that the shared row primitives need.
+   ========================================================================== */
+
+/* Long English labels must not grow a 56px row or overflow a narrow card. */
+.grp .row-item .label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------------------
+   Data folder picker and move confirmation
+   ------------------------------------------------------------------------- */
+
+.storage-path {
+  display: inline-block;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.storage-modal {
+  width: min(440px, 100%);
+}
+
+.storage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.storage-text {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.storage-paths {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.storage-path-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.storage-path-row > span {
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.storage-path-row > code {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.storage-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.storage-btn {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.storage-btn:hover {
+  border-color: var(--ink-muted);
+}
+
+.storage-btn:active {
+  transform: scale(0.97);
+}
+
+.storage-btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.storage-btn.is-primary {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+.storage-btn.is-primary:hover {
+  background: var(--ink-muted);
+}

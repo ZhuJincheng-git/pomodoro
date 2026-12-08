@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Orbit">
+  <!--
+    Orbit application icon — flat source of truth.
+
+    Fully flat by design: solid fills only, no gradients, gloss, shadows or
+    translucency. Change the palette constants below and regenerate every
+    platform size with `pnpm icons` (drives `tauri icon app-icon.svg`).
+
+    Palette:
+      Coral  #F05A47  rounded-square background (matches the coral brand colour)
+      Cream  #FFF9F2  dial ring, hands and centre cap
+  -->
+  <rect width="512" height="512" rx="112" fill="#F05A47" />
+  <circle cx="256" cy="264" r="150" fill="none" stroke="#FFF9F2" stroke-width="34" />
+  <path
+    d="M256 264V158M256 264l82 50"
+    fill="none"
+    stroke="#FFF9F2"
+    stroke-width="30"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="256" cy="264" r="20" fill="#FFF9F2" />
+</svg>

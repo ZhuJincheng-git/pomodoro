@@ -1,0 +1,51 @@
+{
+  "id": "example.camera-snapshot",
+  "name": "Camera snapshot",
+  "description": "Saves one webcam photo at a configurable interval (default 60 s).",
+  "version": "1.0.0",
+  "author": "Orbit Contributors",
+  "kind": "utility",
+  "settings": [
+    {
+      "key": "interval_sec",
+      "type": "number",
+      "icon": "clock",
+      "min": 10,
+      "max": 3600,
+      "step": 5,
+      "default": 60
+    }
+  ],
+  "code": {
+    "runtime": "executable",
+    "entry": "main.py",
+    "interpreter": "python",
+    "args": ["-u"],
+    "hooks": ["heartbeat"],
+    "heartbeat": {
+      "mode": "periodic",
+      "intervalSec": 60,
+      "intervalSetting": "interval_sec"
+    }
+  },
+  "locales": {
+    "en": {
+      "name": "Camera snapshot",
+      "description": "Saves one webcam photo at a configurable interval (default 60 s).",
+      "settings": {
+        "interval_sec": {
+          "label": "Snapshot interval (seconds)"
+        }
+      }
+    },
+    "zh": {
+      "name": "相机快照",
+      "description": "按可调间隔保存一张摄像头照片（默认 60 秒）。",
+      "settings": {
+        "interval_sec": {
+          "label": "拍照间隔（秒）"
+        }
+      }
+    }
+  }
+}

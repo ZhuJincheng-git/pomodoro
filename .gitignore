@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+dist-ssr/
+coverage/
+*.local
+src-tauri/target/
+src-tauri/gen/
+
+# Local build artefacts (release/ holds the delivered exe + installer)
+/pomodoro.exe
+/release/
+
+# Diagnostic / runtime artifacts
+*.log
+npm-debug.log*
+pnpm-debug.log*
+pnpm-warnings.log
+.DS_Store
+Thumbs.db
+*.pdb
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+*.suo
+*.user
+
+# Local env
+.env
+.env.local
+.env.*.local
