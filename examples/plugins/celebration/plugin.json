@@ -1,0 +1,141 @@
+{
+  "id": "example.celebration",
+  "name": "Session celebration",
+  "description": "Fires a full-screen confetti animation after the last pomodoro of a session.",
+  "version": "1.0.0",
+  "author": "Orbit Contributors",
+  "kind": "utility",
+  "settings": [
+    {
+      "key": "effect",
+      "type": "dropdown",
+      "icon": "star",
+      "default": "random",
+      "options": [
+        {
+          "value": "random",
+          "label": "随机（每次不同）",
+          "icon": "star"
+        },
+        {
+          "value": "classic-burst",
+          "label": "爆炸式彩带"
+        },
+        {
+          "value": "confetti-rain",
+          "label": "彩带雨"
+        },
+        {
+          "value": "fireworks",
+          "label": "烟花爆炸"
+        },
+        {
+          "value": "rainbow-celebration",
+          "label": "彩虹庆祝"
+        },
+        {
+          "value": "gold-coins",
+          "label": "金币喷洒"
+        },
+        {
+          "value": "matrix-rain",
+          "label": "黑客矩阵"
+        },
+        {
+          "value": "space-wormhole",
+          "label": "宇宙虫洞"
+        },
+        {
+          "value": "dragon-breath",
+          "label": "龙息火焰"
+        },
+        {
+          "value": "quantum-explosion",
+          "label": "量子爆炸"
+        },
+        {
+          "value": "galaxy-spiral",
+          "label": "星系漩涡"
+        },
+        {
+          "value": "candy-shower",
+          "label": "糖果雨"
+        },
+        {
+          "value": "lightning-storm",
+          "label": "雷电风暴"
+        },
+        {
+          "value": "aurora-dance",
+          "label": "极光舞蹈"
+        },
+        {
+          "value": "pixel-explosion",
+          "label": "像素爆炸"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "runtime": "javascript",
+    "entry": "main.js",
+    "interpreter": null,
+    "args": [],
+    "hooks": ["session.completed"],
+    "heartbeat": null
+  },
+  "locales": {
+    "en": {
+      "name": "Session celebration",
+      "description": "Fires a full-screen confetti animation after the last pomodoro of a session.",
+      "settings": {
+        "effect": {
+          "label": "Celebration effect",
+          "options": {
+            "random": "Random (varies)",
+            "classic-burst": "Classic burst",
+            "confetti-rain": "Confetti rain",
+            "fireworks": "Fireworks",
+            "rainbow-celebration": "Rainbow celebration",
+            "gold-coins": "Gold coins",
+            "matrix-rain": "Matrix rain",
+            "space-wormhole": "Space wormhole",
+            "dragon-breath": "Dragon breath",
+            "quantum-explosion": "Quantum explosion",
+            "galaxy-spiral": "Galaxy spiral",
+            "candy-shower": "Candy shower",
+            "lightning-storm": "Lightning storm",
+            "aurora-dance": "Aurora dance",
+            "pixel-explosion": "Pixel explosion"
+          }
+        }
+      }
+    },
+    "zh": {
+      "name": "整轮庆祝",
+      "description": "完成整个计划的最后一个番茄后播放全屏彩带。",
+      "settings": {
+        "effect": {
+          "label": "庆祝动画",
+          "options": {
+            "random": "随机（每次不同）",
+            "classic-burst": "爆炸式彩带",
+            "confetti-rain": "彩带雨",
+            "fireworks": "烟花爆炸",
+            "rainbow-celebration": "彩虹庆祝",
+            "gold-coins": "金币喷洒",
+            "matrix-rain": "黑客矩阵",
+            "space-wormhole": "宇宙虫洞",
+            "dragon-breath": "龙息火焰",
+            "quantum-explosion": "量子爆炸",
+            "galaxy-spiral": "星系漩涡",
+            "candy-shower": "糖果雨",
+            "lightning-storm": "雷电风暴",
+            "aurora-dance": "极光舞蹈",
+            "pixel-explosion": "像素爆炸"
+          }
+        }
+      }
+    }
+  }
+}

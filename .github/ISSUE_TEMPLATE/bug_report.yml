@@ -1,0 +1,161 @@
+name: Bug report / 问题反馈
+description: 报告一个可复现的错误（请先阅读 docs/FAQ.md 并搜索已有 issue）
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请：
+
+        1. 确认使用的是最新版本；
+        2. 搜索已有 issue，避免重复；
+        3. 阅读仓库中的 `docs/FAQ.md`（计时精度、通知、Gatekeeper 等常见问题）。
+
+        > 安全问题请不要在这里提交，见仓库的 `SECURITY.md`。
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过已有 issue，没有找到相同问题
+          required: true
+        - label: 我已阅读 docs/FAQ.md
+          required: true
+        - label: 这不是安全问题
+          required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 清楚描述实际行为，以及它和预期行为之间的差异。
+      placeholder: 例如：从迷你视图恢复后窗口大小变成 220×88，而不是保存的尺寸。
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 尽量给出从启动应用开始的完整步骤。
+      placeholder: |
+        1. 打开 Orbit
+        2. 点击设置 → 外观 → 主题，切换为深色
+        3. ...
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options:
+        - Windows 10
+        - Windows 11
+        - macOS（Apple Silicon）
+        - macOS（Intel）
+        - 其他（请在下方说明）
+    validations:
+      required: true
+
+  - type: input
+    id: os-version
+    attributes:
+      label: 系统版本
+      description: Windows 请填内部版本号（`winver`），macOS 请填产品版本（如 15.3）。
+      placeholder: '例如：Windows 11 23H2 22631.4460 / macOS 15.3'
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Orbit 版本
+      description: 安装包文件名，或 `Orbit.log` 中的启动日志（应用内已不显示版本页）。
+      placeholder: '例如：1.0.0'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: plugins
+    attributes:
+      label: 第三方插件
+      description: 问题是否与「插件」页的第三方插件有关？
+      options:
+        - 未安装第三方插件
+        - 已安装，但未启用
+        - 已安装并启用
+        - 不确定
+    validations:
+      required: false
+
+  - type: textarea
+    id: plugin-manifest
+    attributes:
+      label: 相关插件清单（可选）
+      description: 如果问题与第三方插件有关，请粘贴相关 `plugin.json` 内容（不要包含隐私信息）。
+      render: json
+    validations:
+      required: false
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: 安装方式
+      options:
+        - NSIS 安装包（Orbit_1.0.0_x64-setup.exe）
+        - 免安装 pomodoro.exe
+        - 从源码自行构建
+    validations:
+      required: true
+
+  - type: dropdown
+    id: theme
+    attributes:
+      label: 主题
+      options:
+        - 浅色（sunrise）
+        - 冷灰（graphite）
+        - 深色（midnight）
+        - 所有主题都有问题
+    validations:
+      required: false
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: 界面语言
+      options:
+        - 简体中文
+        - English
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志与截图
+      description: |
+        日志位于 `%LOCALAPPDATA%\com.orbit.pomodoro\logs\Orbit.log`（macOS 为
+        `~/Library/Logs/com.orbit.pomodoro/Orbit.log`），插件清单的校验警告也会写在这里。
+        请粘贴相关片段、错误弹窗截图或录屏，并删除其中的个人信息。
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 显示缩放比例、多显示器、虚拟机、杀毒软件等任何可能有影响的信息。
+    validations:
+      required: false

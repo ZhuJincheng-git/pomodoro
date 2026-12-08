@@ -1,0 +1,676 @@
+/* ============================================================================
+   Shared UI primitives: sheets, group headings, rows, switches, steppers,
+   toasts and the modal used by the shortcuts sheet.
+   ========================================================================== */
+
+/* Two column sheet used by settings, history and sounds ------------------ */
+
+.sheet {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 12px 10px;
+}
+
+.sheet-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-top: 2px;
+}
+
+.scol {
+  display: block;
+  min-width: 0;
+}
+
+.grp-h {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 18px 12px 8px;
+}
+
+.grp:first-child > .grp-h:first-child {
+  padding-top: 6px;
+}
+
+@container (min-width: 900px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(40px, 5cqw, 96px);
+    align-items: start;
+  }
+}
+
+/* Rows ------------------------------------------------------------------- */
+
+/* A clickable row wrapper used when the trailing control is itself a button.
+   Hover/active feedback mirrors the settings rows so plugin and settings lists
+   feel like the same component. */
+.toggle-row {
+  cursor: pointer;
+  border-radius: var(--rh);
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease);
+}
+
+.toggle-row:hover,
+.toggle-row:hover .row-item {
+  background: var(--surface);
+}
+
+.toggle-row:active {
+  transform: scale(0.995);
+}
+
+.row-item {
+  position: relative;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  border-radius: var(--rh);
+  transition:
+    background var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease);
+}
+
+.row-item::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.row-item:last-child::after {
+  display: none;
+}
+
+.row-item.is-clickable {
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.row-item.is-clickable:hover {
+  background: var(--surface);
+}
+
+.row-item.is-clickable:active {
+  transform: scale(0.99);
+}
+
+.row-item:disabled {
+  opacity: 0.5;
+}
+
+.row-item .ic {
+  width: 20px;
+  height: 20px;
+  color: var(--ink-muted);
+  flex: none;
+}
+
+.row-item .label {
+  font-size: 13px;
+  flex: 1;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.row-item .val {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-item .row-hint {
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-align: right;
+  max-width: 180px;
+}
+
+.row-sub {
+  height: 44px;
+  padding-left: 46px;
+}
+
+.row-sub .label {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.row-sub::after {
+  left: 46px;
+}
+
+/* Switch ----------------------------------------------------------------- */
+
+.sw {
+  width: 32px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--line);
+  position: relative;
+  flex: none;
+  transition: background 220ms ease;
+}
+
+.sw i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(32, 36, 33, 0.18);
+  transition: transform 220ms var(--ease);
+}
+
+.sw[aria-checked='true'] {
+  background: var(--ink);
+}
+
+.sw[aria-checked='true'] i {
+  transform: translateX(14px);
+}
+
+/* Toast ------------------------------------------------------------------ */
+
+.toast-host {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  max-width: min(520px, 84cqw);
+}
+
+.window[data-mini='true'] .toast-host {
+  display: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  box-shadow: var(--shadow-pop);
+  animation: toast-in 260ms var(--ease);
+}
+
+.toast.is-success {
+  background: var(--success);
+  color: #fff9f2;
+}
+
+.toast.is-error {
+  background: var(--voltage);
+  color: var(--on-voltage);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Modal — flat surface card (no blur, no heavy shadow), used by plugin settings
+   ------------------------------------------------------------------------- */
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 23, 21, 0.34);
+  animation: modal-fade 160ms ease;
+}
+
+.modal-card {
+  width: min(420px, 100%);
+  max-height: min(560px, 84vh);
+  overflow-y: auto;
+  border-radius: var(--radius-pop);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 18px 20px 20px;
+  animation: modal-pop 200ms var(--ease);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+}
+
+.modal-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Empty states ----------------------------------------------------------- */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.empty svg {
+  width: 26px;
+  height: 26px;
+  opacity: 0.5;
+}
+
+/* ---------------------------------------------------------------------------
+   Dropdown �� pill trigger + portal popover (150 ms scale+fade, tokens only)
+   ------------------------------------------------------------------------- */
+
+.dd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  max-width: 220px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  transition:
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.dd-trigger:hover {
+  border-color: var(--ink-muted);
+}
+
+.dd-trigger[aria-expanded='true'] {
+  border-color: var(--ink);
+}
+
+.dd-trigger:focus-visible {
+  outline: 2px solid var(--voltage);
+  outline-offset: 2px;
+}
+
+.dd-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--ink-muted);
+}
+
+.dd-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dd-chevron {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  margin-left: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  color: var(--ink-muted);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.dd-trigger[aria-expanded='true'] .dd-chevron {
+  transform: rotate(225deg) translateY(-1px);
+}
+
+.dd-pop {
+  position: absolute;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 264px;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  transform-origin: top center;
+  animation: dd-pop-in 150ms var(--ease);
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+.dd-pop::-webkit-scrollbar {
+  width: 10px;
+}
+
+.dd-pop::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+
+.dd-pop::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes dd-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Closing uses the reverse motion; the component keeps the node mounted for
+   the duration and then unmounts it. */
+.dd-pop.is-closing {
+  animation: dd-pop-out 120ms ease forwards;
+  pointer-events: none;
+}
+
+@keyframes dd-pop-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.98);
+  }
+}
+
+.dd-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease;
+}
+
+.dd-option.is-active {
+  background: var(--canvas);
+}
+
+.dd-option.is-selected {
+  font-weight: 600;
+}
+
+.dd-option-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--ink-muted);
+}
+
+.dd-option.is-selected .dd-option-icon {
+  color: var(--ink);
+}
+
+.dd-option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hover explanation for options that carry a description. It is portalled to
+   the body, so it can sit beside the menu instead of being clipped by it. */
+.dd-tooltip {
+  position: fixed;
+  z-index: 70;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+  animation: dd-tooltip-in 120ms var(--ease);
+}
+
+@keyframes dd-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateX(-3px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   TextField �� flat underline input with an opt-in character counter
+   ------------------------------------------------------------------------- */
+
+.tf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+  max-width: 240px;
+  padding: 0 2px;
+}
+
+.tf-input {
+  width: 100%;
+  height: 28px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  outline: none;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.tf-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.72;
+}
+
+.tf-input:focus,
+.tf-input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+.tf-count {
+  flex: none;
+  color: var(--ink-muted);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   ImagePicker �� horizontally scrolling strip of rounded-square image tiles
+   ------------------------------------------------------------------------- */
+
+.ip {
+  min-width: 0;
+  max-width: 240px;
+}
+
+.ip-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 3px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+.ip-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.ip-strip::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  background-clip: padding-box;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.ip-strip::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ip-strip::-webkit-scrollbar-button {
+  display: none;
+}
+
+.ip-tile {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--canvas);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+
+.ip-tile:hover {
+  border-color: var(--ink-muted);
+  transform: translateY(-1px);
+}
+
+.ip-tile:active {
+  transform: scale(0.97);
+}
+
+.ip-tile.is-on {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--ink);
+  transform: scale(1.03);
+}
+
+.ip-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Toast thumbnail contributed by a plugin toast. */
+.toast-image {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: -4px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.toast-text {
+  min-width: 0;
+}

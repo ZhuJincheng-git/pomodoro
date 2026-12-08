@@ -1,0 +1,46 @@
+{
+  "id": "example.focus-quote",
+  "name": "Focus quote",
+  "description": "Shows a short encouragement after each focus block and keeps a local counter.",
+  "version": "1.0.0",
+  "author": "Orbit Contributors",
+  "kind": "utility",
+  "settings": [
+    {
+      "key": "quote",
+      "type": "text",
+      "icon": "keyboard",
+      "maxLength": 80,
+      "default": "Focus is a habit."
+    },
+    {
+      "key": "tone",
+      "type": "dropdown",
+      "icon": "bell",
+      "default": "success",
+      "options": [
+        { "value": "info", "label": "Info", "icon": "info" },
+        { "value": "success", "label": "Encourage", "icon": "check" },
+        { "value": "error", "label": "Remind", "icon": "bell" }
+      ]
+    },
+    {
+      "key": "avatar",
+      "type": "image",
+      "icon": "grid",
+      "default": "sun",
+      "options": [
+        { "value": "sun", "label": "Sun", "image": "assets/sun.svg" },
+        { "value": "moon", "label": "Moon", "image": "assets/moon.svg" }
+      ]
+    }
+  ],
+  "code": {
+    "runtime": "javascript",
+    "entry": "main.js",
+    "interpreter": null,
+    "args": [],
+    "hooks": ["app.started", "focus.completed"],
+    "heartbeat": null
+  }
+}

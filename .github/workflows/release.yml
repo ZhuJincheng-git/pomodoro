@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release (${{ matrix.platform }})
+    runs-on: ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            # tauri.conf.json already targets NSIS; passing it explicitly keeps
+            # this workflow independent of future config edits.
+            args: '--bundles nsis'
+          - platform: macos-latest
+            # The shared config only lists the Windows NSIS target, so the macOS
+            # job selects its own bundle types. Builds are unsigned.
+            args: '--bundles app,dmg'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.17.1
+          cache: pnpm
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build bundles and attach them to a draft release
+        id: tauri
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'Orbit ${{ github.ref_name }}'
+          releaseBody: |
+            See CHANGELOG.md in the repository for the full list of changes.
+
+            - **Windows 10/11** — run the NSIS installer (`*_x64-setup.exe`);
+              the portable `pomodoro.exe` build is attached as well.
+            - **macOS** — unzip the `.app` from the `.dmg`. The build is not
+              code-signed or notarised, so Gatekeeper will ask you to confirm
+              the first launch.
+          releaseDraft: true
+          prerelease: false
+          uploadUpdaterJson: false
+          args: ${{ matrix.args }}
+
+      # tauri-action only attaches the bundles; publish the standalone Windows
+      # binary next to the installer as well. `gh` attaches drafts fine with a
+      # repo-scoped token.
+      - name: Attach the portable pomodoro.exe (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          gh release upload '${{ github.ref_name }}'
+          'src-tauri/target/release/pomodoro.exe'
+          --repo '${{ github.repository }}'
+          --clobber

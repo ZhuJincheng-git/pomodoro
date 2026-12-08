@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "celebration",
+  "description": "Transparent celebration overlay window.",
+  "windows": ["celebration"],
+  "permissions": ["core:event:default"]
+}

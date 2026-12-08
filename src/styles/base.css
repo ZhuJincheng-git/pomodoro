@@ -1,0 +1,171 @@
+/* ============================================================================
+   Base reset + global behaviour
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  /* The native window is transparent; the card paints its own surface. */
+  background: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  /* Never allow the transparent window edge to show a scrollbar. */
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--voltage);
+  outline-offset: 3px;
+  border-radius: var(--rh);
+}
+
+::selection {
+  background: var(--halo);
+}
+
+/* ---------------------------------------------------------------------------
+   Scrollbars
+   A 10px hit area with a 6px painted thumb (transparent border + padding-box),
+   no stepper arrows and a transparent track. The thumb is muted by default and
+   darkens on hover; one shared rule keeps every scroll container consistent.
+   ------------------------------------------------------------------------- */
+
+/* Standard scrollbar properties make Chromium ignore ::-webkit-scrollbar, so
+   only expose them to engines without the WebKit pseudo-elements (Firefox).
+   Chromium then renders the fully custom 6px thumb without native arrow
+   buttons. */
+@supports not selector(::-webkit-scrollbar) {
+  .view,
+  .seglist,
+  .scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}
+
+.view::-webkit-scrollbar,
+.seglist::-webkit-scrollbar,
+.scroll-area::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.view::-webkit-scrollbar-track,
+.seglist::-webkit-scrollbar-track,
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.view::-webkit-scrollbar-thumb,
+.seglist::-webkit-scrollbar-thumb,
+.scroll-area::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  background-color: var(--scroll-thumb);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  transition: background-color 160ms ease;
+}
+
+.view::-webkit-scrollbar-thumb:hover,
+.seglist::-webkit-scrollbar-thumb:hover,
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+/* Horizontal bars never belong in the vertical scroll containers. */
+.view::-webkit-scrollbar:horizontal,
+.seglist::-webkit-scrollbar:horizontal,
+.scroll-area::-webkit-scrollbar:horizontal {
+  display: none;
+  height: 0;
+}
+
+/* No arrow buttons and no white corner box. */
+.view::-webkit-scrollbar-button,
+.seglist::-webkit-scrollbar-button,
+.scroll-area::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.view::-webkit-scrollbar-corner,
+.seglist::-webkit-scrollbar-corner,
+.scroll-area::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Respect the operating system's reduced motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utility used by the custom title bar drag region. */
+[data-tauri-drag-region] {
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
