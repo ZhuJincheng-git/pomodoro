@@ -76,8 +76,8 @@ Orbit 是一个用 **Tauri 2 + React 19** 构建的 Windows / macOS 桌面番茄
   使用同一个悬浮层预览，彩带可以飘出主窗口直到消失。示例见
   [`examples/plugins/celebration`](examples/plugins/celebration)。
 - **可互动番茄**：内置「番茄」插件保留计时拨盘与进度环，只把中央倒计时数字换成
-  `tomato.html` 风格的低多边形番茄；可拖动压扁、双击或双击触摸换一个番茄，并用
-  `+` / `-` / `0` 缩放，计时仍照常运行。
+  `tomato.html` 风格的低多边形番茄；固定为最小尺寸、不可调节大小，可拖动压扁、
+  双击或双击触摸换一个番茄，计时仍照常运行。
 - **可靠的计时**：Rust 后台线程 + 绝对截止时间，隐藏窗口、系统休眠都不漂移；
   开始 / 暂停 / 重置、上一 / 下一时段、点击时段安排直接跳转。
 - **自动衔接**：可分别设置自动开始休息、自动开始专注，时段结束后约 2 秒自动进入
@@ -172,9 +172,9 @@ pnpm gate
 
 ## 下载与发布
 
-- **Windows**：`Orbit_1.0.0_x64-setup.exe`（当前用户安装，无需管理员权限）、
+- **Windows**：`Orbit_1.1.0_x64-setup.exe`（当前用户安装，无需管理员权限）、
   免安装的 `pomodoro.exe`（数据默认仍在系统用户目录），或真正便携的
-  `Orbit-1.0.0-portable.zip`（解压后运行 `pomodoro.exe`，数据保存在同目录
+  `Orbit-1.1.0-portable.zip`（解压后运行 `pomodoro.exe`，数据保存在同目录
   `data/`，整个文件夹可移动）；
 - **macOS**：从 `.dmg` 安装 `Orbit.app`；
 - 产物未做代码签名：Windows 首次运行会出现 SmartScreen 提示，macOS 需要右键

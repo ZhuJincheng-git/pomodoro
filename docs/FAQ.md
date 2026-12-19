@@ -257,7 +257,7 @@ WebKit（macOS）渲染，**不打包浏览器内核和 Node.js 运行时**。�
 
 - `pomodoro.exe` 免安装版：不需要安装，但仍使用系统默认数据目录（Windows 为
   `%APPDATA%\com.orbit.pomodoro`）；
-- `Orbit-1.0.0-portable.zip` 便携版：解压后直接运行，`orbit.portable` 标记让数据
+- `Orbit-1.1.0-portable.zip` 便携版：解压后直接运行，`orbit.portable` 标记让数据
   保存在程序旁的 `data/`，设置、历史、插件、插件数据和日志都随文件夹移动；
 - 两种方式都可以在 设置 → 数据 → 数据目录 中再改到任意绝对路径；
 - 便携版不要删除 `orbit.portable`，否则会回到系统默认数据目录。

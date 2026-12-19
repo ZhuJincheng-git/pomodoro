@@ -4,7 +4,7 @@
 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [1.1.0] - 2026-12-19
 
 ### Added
 
@@ -22,9 +22,9 @@
 - 段完成提醒的文字同时覆盖专注完成、休息结束和整轮完成；系统通知仍由 Rust
   生成，toast/增强提醒由前端按当前语言生成。
 - 新增内置「番茄」插件：开启后普通计时页保留进度环、彗星与分段标签，只把中央
-  倒计时数字改为参考 `tomato.html` 的可互动低多边形番茄；支持拖动压扁/拉伸、
-  双击或双击触摸重生、`+` / `-` / `0` 缩放，并尊重系统的减少动态效果偏好。计时、
-  托盘与快捷键不受影响；关闭开关即恢复数字。
+  倒计时数字改为参考 `tomato.html` 的可互动低多边形番茄；默认固定为最小尺寸、
+  不可调节大小，支持拖动压扁/拉伸、双击或双击触摸重生，并尊重系统的减少动态效果
+  偏好。计时、托盘与快捷键不受影响；关闭开关即恢复数字。
 - 彩带插件支持效果预览：在插件设置中切换动画时，会通过新增的
   `orbit.previewCelebration(preset)` 在透明悬浮层中预览，彩带可飘出主窗口；真实完成
   整轮计划时也使用同一悬浮层播放。JS 插件新增宿主事件 `settings.changed`。
@@ -45,6 +45,8 @@
 
 ### Changed
 
+- 内置番茄固定为最小尺寸并移除 `+` / `-` / `0` 大小调节；下方状态文本上移，
+  英文的完成/下一时段文案不再贴近外层圆环。
 - 明确插件默认状态：全新安装时所有插件（内置与第三方）均关闭，必须在插件页
   手动开启后才运行或影响界面。
 - 项目许可证从 MIT 改为 GNU 通用公共许可证第 3 版（GPL-3.0-only），同步更新
@@ -73,7 +75,7 @@
 - 重新生成应用图标后，Windows exe / 任务栏 / 托盘图标仍可能停留在旧版：`build.rs`
   现在把 `src-tauri/icons/` 声明为构建输入，重新构建会刷新 Windows 图标资源。
 - 缩小内置番茄在进度环内的绘制区域，避免番茄与进度环、分段标签重叠；番茄仍可
-  拖动、双击重生与缩放。
+  拖动与双击重生。
 
 ## [1.0.0] - 2026-12-09
 
@@ -227,10 +229,6 @@
   单值与单文档大小。
 - 工作区禁止 `unsafe` 代码（`unsafe_code = "deny"`）。
 
-<!--
-维护者注意：仓库发布并确定 GitHub 地址后，可为版本标题补充 compare / release 链接，
-例如：
-
-[Unreleased]: https://github.com/<owner>/<repo>/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/<owner>/<repo>/releases/tag/v1.0.0
--->
+[Unreleased]: https://github.com/ZhuJincheng-git/pomodoro/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ZhuJincheng-git/pomodoro/releases/tag/v1.1.0
+[1.0.0]: https://github.com/ZhuJincheng-git/pomodoro/releases/tag/v1.0.0

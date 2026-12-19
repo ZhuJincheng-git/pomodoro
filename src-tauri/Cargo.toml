@@ -1,6 +1,6 @@
 [package]
 name = "pomodoro"
-version = "1.0.0"
+version = "1.1.0"
 description = "Orbit — a focused, low-footprint Pomodoro timer for macOS and Windows"
 authors = ["Orbit Contributors"]
 license = "GPL-3.0-only"

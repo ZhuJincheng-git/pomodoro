@@ -404,7 +404,7 @@ pnpm app:build -- -NoBundle          # 只构建 exe
 | 文件        | 路径                                                             |
 | ----------- | ---------------------------------------------------------------- |
 | 可执行文件  | `src-tauri/target/release/pomodoro.exe`                          |
-| NSIS 安装包 | `src-tauri/target/release/bundle/nsis/Orbit_1.0.0_x64-setup.exe` |
+| NSIS 安装包 | `src-tauri/target/release/bundle/nsis/Orbit_1.1.0_x64-setup.exe` |
 
 安装包为 **current user** 模式（无需管理员权限），支持简体中文与英文安装界面，
 包含 WebView2 下载引导程序。

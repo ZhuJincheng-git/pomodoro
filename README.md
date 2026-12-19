@@ -91,9 +91,9 @@ history and plugin data stay on the local machine.
   setting; see
   [`examples/plugins/celebration`](examples/plugins/celebration).
 - **Interactive tomato** — the built-in **Tomato** plugin keeps the timer dial
-  and progress ring, replacing only the countdown readout with a draggable,
-  squashable low-poly tomato based on `tomato.html`. Drag to deform it,
-  double-click or double-tap for a new tomato, and use `+` / `-` / `0` to zoom.
+  and progress ring, replacing only the countdown readout with a low-poly tomato
+  based on `tomato.html`. It is shown at its smallest fixed size and cannot be
+  resized; drag to deform it and double-click or double-tap for a new tomato.
   The timer keeps running normally.
 - **Accurate timing** — the Rust engine derives time from an absolute deadline;
   hidden windows and system sleep never cause drift. Start / pause / reset,
@@ -203,9 +203,9 @@ and troubleshooting, see [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 
 ## Download & release
 
-- **Windows** — `Orbit_1.0.0_x64-setup.exe` (per-user install, no administrator
+- **Windows** — `Orbit_1.1.0_x64-setup.exe` (per-user install, no administrator
   rights), the portable `pomodoro.exe` (data remains in the default system user
-  folder), or the fully portable `Orbit-1.0.0-portable.zip`: extract it and run
+  folder), or the fully portable `Orbit-1.1.0-portable.zip`: extract it and run
   `pomodoro.exe`; data lives in the sibling `data/` folder and the whole folder
   can be moved.
 - **macOS** — install `Orbit.app` from the `.dmg`.
