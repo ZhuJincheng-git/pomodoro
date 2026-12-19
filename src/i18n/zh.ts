@@ -18,7 +18,7 @@ export const zh = {
 
   'timer.complete': '完成',
   'timer.tomatoAria': '可互动的番茄：拖动压扁，双击换一个番茄',
-  'timer.tomatoHint': '拖动压扁番茄，双击换一个；+ / - 缩放，0 还原',
+  'timer.tomatoHint': '拖动压扁番茄，双击换一个',
   'timer.sessionComplete': '本次全部完成',
   'timer.start': '开始',
   'timer.pause': '暂停',

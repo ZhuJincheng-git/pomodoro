@@ -1073,7 +1073,7 @@ Orbit 同时支持「数据」与「代码」，两条规则分开描述：
 | 可执行宿主 | `src/components/plugins/PluginHost.tsx` + `src/plugins/host/` | 运行 JS Worker、转发事件、服务 RPC、按信任 / 启用状态启动与终止 Worker                                                                                                                       |
 | 对话框     | `src/components/plugins/`                                     | `PluginSettingsModal`（通用设置对话框）、`PluginSettingControl`（七种控件）与 `TrustPluginDialog`（信任警告）                                                                                |
 | 视图       | `src/views/PluginsView.tsx`                                   | 渲染内置/已安装分组、开关、齿轮按钮、`CODE` 徽标与「开发者」分组                                                                                                                             |
-| 番茄视图   | `src/components/timer/TomatoFace.tsx` + `tomato.ts`           | 内置番茄的 canvas 渲染、拖动/弹簧形变、双击重生与 +/-/0 缩放；`Dial` 的 tomato 模式用它替代数字 readout，保留进度环                                                                          |
+| 番茄视图   | `src/components/timer/TomatoFace.tsx` + `tomato.ts`           | 内置番茄的 canvas 渲染、拖动/弹簧形变与双击重生（固定最小尺寸，不可缩放）；`Dial` 的 tomato 模式用它替代数字 readout，保留进度环                                                             |
 
 内置番茄没有设置 schema，只提供插件开关；`TimerView` 直接读取
 `settings.plugins['orbit.tomato']`，把参数传给 `Dial` 的 `tomato` 模式；该模式保留

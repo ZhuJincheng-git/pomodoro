@@ -3,8 +3,9 @@
  *
  * Everything visual and physical is ported from the standalone `tomato.html`
  * reference: a faceted tomato, a paper-like flat palette, spring-based drag
- * deformation, double-click / double-tap regeneration and +/-/0 zoom. The
- * component only renders while the built-in Tomato plugin is enabled.
+ * deformation and double-click / double-tap regeneration. The tomato is shown
+ * at its smallest fixed size and cannot be resized. The component only renders
+ * while the built-in Tomato plugin is enabled.
  */
 import { useEffect, useRef } from 'react';
 
@@ -30,21 +31,14 @@ const BODY_RADIUS_MAX = 320;
 const DRAG_RADIUS = 190;
 const DRAG_MAX_OFFSET = 46;
 const DRAG_REFERENCE_RADIUS = 240;
+/** Fixed minimum presentation size; the tomato is intentionally not resizable. */
+const TOMATO_FIXED_ZOOM = 0.75;
 
 /** Whether the OS asks for reduced motion. */
 function prefersReducedMotion(): boolean {
   return (
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
-}
-
-/** A target is editable when the global +/- shortcuts must not take over. */
-function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) {
-    return false;
-  }
-  const tag = target.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
 }
 
 function drawBody(ctx: CanvasRenderingContext2D, mesh: TomatoMesh, alpha: number): void {
@@ -183,7 +177,6 @@ export function TomatoFace({ active }: TomatoFaceProps): React.JSX.Element {
       speed: 0,
       breath: Math.random() * TOMATO_TAU,
       swapStartedAt: -99999,
-      zoom: 1,
       lastTapAt: 0,
       lastTapX: 0,
       lastTapY: 0,
@@ -311,20 +304,6 @@ export function TomatoFace({ active }: TomatoFaceProps): React.JSX.Element {
       }
     };
 
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (!activeRef.current || isEditableTarget(event.target)) {
-        return;
-      }
-      const key = event.key.toLowerCase();
-      if (key === '+' || key === '=') {
-        state.zoom = clampTomato(state.zoom + 0.05, 0.75, 1.4);
-      } else if (key === '-' || key === '_') {
-        state.zoom = clampTomato(state.zoom - 0.05, 0.75, 1.4);
-      } else if (key === '0') {
-        state.zoom = 1;
-      }
-    };
-
     const onContextMenu = (event: MouseEvent): void => {
       event.preventDefault();
     };
@@ -429,7 +408,7 @@ export function TomatoFace({ active }: TomatoFaceProps): React.JSX.Element {
       const projection: TomatoProjection = {
         bodyR: bodyRadius,
         scale: breathScale,
-        zoom: state.zoom,
+        zoom: TOMATO_FIXED_ZOOM,
         rot: rotation.value,
         shX: shiftX.value,
         shY: shiftY.value,
@@ -443,7 +422,7 @@ export function TomatoFace({ active }: TomatoFaceProps): React.JSX.Element {
       ctx.globalAlpha = alpha;
       drawBody(ctx, mesh, alpha);
       ctx.globalAlpha = alpha;
-      drawCalyx(ctx, mesh, bodyRadius * breathScale * state.zoom);
+      drawCalyx(ctx, mesh, bodyRadius * breathScale * TOMATO_FIXED_ZOOM);
       ctx.globalAlpha = 1;
     };
 
@@ -483,7 +462,6 @@ export function TomatoFace({ active }: TomatoFaceProps): React.JSX.Element {
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerCancel);
-    window.addEventListener('keydown', onKeyDown);
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('pointerup', onCanvasPointerUp);
     canvas.addEventListener('pointerleave', onPointerLeave);
@@ -505,7 +483,6 @@ export function TomatoFace({ active }: TomatoFaceProps): React.JSX.Element {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerCancel);
-      window.removeEventListener('keydown', onKeyDown);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointerup', onCanvasPointerUp);
       canvas.removeEventListener('pointerleave', onPointerLeave);

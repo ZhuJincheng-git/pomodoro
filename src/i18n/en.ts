@@ -16,8 +16,7 @@ export const en: Messages = {
 
   'timer.complete': 'Done',
   'timer.tomatoAria': 'Interactive tomato. Drag to squish it, double-click for a new tomato.',
-  'timer.tomatoHint':
-    'Drag to squish the tomato, double-click for a new one; + / - zoom, 0 resets.',
+  'timer.tomatoHint': 'Drag to squish the tomato, double-click for a new one.',
   'timer.sessionComplete': 'Session complete',
   'timer.start': 'Start',
   'timer.pause': 'Pause',

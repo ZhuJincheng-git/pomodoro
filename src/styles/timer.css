@@ -247,7 +247,7 @@
 .tomato-sub {
   position: absolute;
   right: 0;
-  bottom: calc(var(--ring) * 0.13);
+  bottom: calc(var(--ring) * 0.18);
   left: 0;
   z-index: 3;
   pointer-events: none;
