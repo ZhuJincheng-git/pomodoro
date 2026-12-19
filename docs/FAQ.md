@@ -239,6 +239,13 @@ WebKit（macOS）渲染，**不打包浏览器内核和 Node.js 运行时**。�
 `settings.json`、`sessions.json`、插件目录与插件数据都位于用户数据目录，不会被
 覆盖。
 
+**绿色版（`Orbit-*-portable.zip`）**：退出 Orbit 并备份 `data\`，用新版压缩包里的
+`pomodoro.exe` 覆盖旧目录中的同名文件即可；保留 `orbit.portable` 和 `data\` 不要
+删除或覆盖，设置、历史、插件与插件私有数据都会保留。不要把新版压缩包整包解压覆盖
+旧目录（空 `orbit.portable` 会丢失自定义数据目录指针，示例插件也可能覆盖你的版本）。
+若想迁移到新文件夹，把旧 `data\` 和 `orbit.portable` 复制到新文件夹后再启动。
+压缩包内的 `README.txt` 也写有相同步骤。
+
 升级前建议按用户指南第 10 节备份两个 JSON 文件、插件目录与插件数据；跨大版本
 升级时尤其建议备份。插件清单格式的兼容性说明见 [`PLUGINS.md`](PLUGINS.md) 第 11 节。
 

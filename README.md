@@ -27,7 +27,7 @@ history and plugin data stay on the local machine.
 
 |                |                                                                                                                      |
 | -------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Platforms**  | Windows 10/11 (x64), macOS (unsigned build)                                                                          |
+| **Platforms**  | Windows 10/11 (x64), macOS (Apple Silicon / arm64, unsigned build)                                                   |
 | **Size**       | ~4.3 MB executable, ~1.6 MiB NSIS installer, Chromium is not bundled                                                 |
 | **Data**       | All local: `settings.json`, `sessions.json`, plugin folders and plugin data; the folder is portable and configurable |
 | **Privacy**    | No network requests, no telemetry, no accounts                                                                       |
@@ -208,7 +208,8 @@ and troubleshooting, see [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
   folder), or the fully portable `Orbit-1.1.0-portable.zip`: extract it and run
   `pomodoro.exe`; data lives in the sibling `data/` folder and the whole folder
   can be moved.
-- **macOS** — install `Orbit.app` from the `.dmg`.
+- **macOS (Apple Silicon / arm64)** — open the `.dmg` and drag `Orbit.app` into
+  Applications.
 - Builds are not code-signed: Windows may show SmartScreen on first launch, and
   macOS may require right-click → Open or allowing the app in “Privacy &
   Security”. Download only from this repository's GitHub Releases.

@@ -57,28 +57,45 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: 'Orbit ${{ github.ref_name }}'
           releaseBody: |
-            See CHANGELOG.md in the repository for the full list of changes.
+            See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)
+            for the full list of changes.
 
-            - **Windows 10/11** — run the NSIS installer (`*_x64-setup.exe`);
-              the portable `pomodoro.exe` build is attached as well.
-            - **macOS** — unzip the `.app` from the `.dmg`. The build is not
-              code-signed or notarised, so Gatekeeper will ask you to confirm
-              the first launch.
+            ### Windows 10/11 (x64)
+
+            - `Orbit_*_x64-setup.exe` — NSIS installer (per-user, no administrator rights).
+            - `Orbit-*-portable.zip` — portable build: extract it, keep `orbit.portable` beside
+              `pomodoro.exe`, and run it. All data stays in the adjacent `data\` folder.
+            - `pomodoro.exe` — standalone single-file build; data is stored in
+              `%APPDATA%\com.orbit.pomodoro` (not portable).
+
+            ### macOS (Apple Silicon / arm64)
+
+            - `Orbit_*_aarch64.dmg` — open the disk image and drag `Orbit.app` into Applications.
+            - `Orbit_*_aarch64.app.tar.gz` — zipped `.app` bundle for command-line use.
+
+            The builds are not code-signed or notarised: Windows SmartScreen and macOS
+            Gatekeeper will ask for confirmation on the first launch.
           releaseDraft: true
           prerelease: false
           uploadUpdaterJson: false
           args: ${{ matrix.args }}
 
-      # tauri-action only attaches the bundles; publish the standalone Windows
-      # binary next to the installer as well. `gh` attaches drafts fine with a
-      # repo-scoped token.
-      - name: Attach the portable pomodoro.exe (Windows)
+      # tauri-action only attaches the bundles; build the portable archive from
+      # the same Windows binary and publish the standalone exe next to it.
+      - name: Build portable archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/package-portable.ps1 -Exe 'src-tauri/target/release/pomodoro.exe'
+
+      - name: Attach portable archive and standalone exe (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: >-
-          gh release upload '${{ github.ref_name }}'
-          'src-tauri/target/release/pomodoro.exe'
-          --repo '${{ github.repository }}'
-          --clobber
+        run: |
+          $version = (Get-Content 'src-tauri/tauri.conf.json' -Raw | ConvertFrom-Json).version
+          gh release upload '${{ github.ref_name }}' `
+            "release/Orbit-$version-portable.zip" `
+            'src-tauri/target/release/pomodoro.exe' `
+            --repo '${{ github.repository }}' `
+            --clobber

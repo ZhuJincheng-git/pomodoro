@@ -23,7 +23,7 @@ Orbit 是一个用 **Tauri 2 + React 19** 构建的 Windows / macOS 桌面番茄
 
 |            |                                                                                              |
 | ---------- | -------------------------------------------------------------------------------------------- |
-| **平台**   | Windows 10/11（x64）、macOS（未签名构建）                                                    |
+| **平台**   | Windows 10/11（x64）、macOS（Apple Silicon / arm64，未签名构建）                             |
 | **体积**   | 可执行文件约 4.3 MB，安装包约 1.6 MiB，不打包 Chromium                                       |
 | **数据**   | 全部本地：`settings.json` + `sessions.json` + 插件目录与数据；数据目录可自定义或随便携版移动 |
 | **隐私**   | 无网络请求、无遥测、无账号                                                                   |
@@ -176,7 +176,7 @@ pnpm gate
   免安装的 `pomodoro.exe`（数据默认仍在系统用户目录），或真正便携的
   `Orbit-1.1.0-portable.zip`（解压后运行 `pomodoro.exe`，数据保存在同目录
   `data/`，整个文件夹可移动）；
-- **macOS**：从 `.dmg` 安装 `Orbit.app`；
+- **macOS（Apple Silicon / arm64）**：打开 `.dmg`，把 `Orbit.app` 拖入“应用程序”；
 - 产物未做代码签名：Windows 首次运行会出现 SmartScreen 提示，macOS 需要右键
   “打开”或在“隐私与安全性”中允许。只从本仓库的 GitHub Releases 下载；
 - 版本变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
