@@ -154,24 +154,45 @@ fn setup_inner(app: &mut tauri::App) -> Result<(), String> {
     if let Ok(info) = storage_location::info() {
         log::info!("user data folder: {} ({:?})", info.data_dir, info.mode);
     }
-    notification_identity::prepare(&handle);
+    // Tauri's automatic window creation runs before this hook. The main and
+    // celebration windows are marked `create: false` so state is managed first;
+    // a fast webview can then never race a not-yet-managed state on a slow
+    // login. The frontend also retries transient bootstrap failures.
     let state = AppState::load(&handle)?;
     let settings = state.settings_snapshot();
     let snapshot = state.snapshot();
-
-    let tray_handles = tray::create(&handle, &settings, &snapshot)?;
-    state.install_tray(tray_handles);
-
     if !app.manage(state) {
         return Err("the application state was already managed".to_string());
     }
+    create_configured_windows(app)?;
+    restore_main_window(&handle, &settings)?;
+
+    // Non-critical identity setup and tray creation happen after state and
+    // windows exist, so their COM/shell work cannot block the first IPC.
+    notification_identity::prepare(&handle);
+    let tray_handles = tray::create(&handle, &settings, &snapshot)?;
+    handle.state::<AppState>().install_tray(tray_handles);
 
     install_plugin_runtime(&handle);
-    restore_main_window(&handle, &settings)?;
     spawn_tick_thread(handle.clone());
     spawn_window_show_fallback(handle);
 
     log::info!("Orbit {} started", env!("CARGO_PKG_VERSION"));
+    Ok(())
+}
+
+/// Creates the windows that were deferred from Tauri's automatic setup.
+///
+/// Creating them after `AppState` is managed guarantees that an early
+/// `bootstrap` command can never fail with "state not managed".
+fn create_configured_windows(app: &mut tauri::App) -> Result<(), String> {
+    let configs = app.config().app.windows.clone();
+    for config in configs.iter().filter(|window| !window.create) {
+        tauri::WebviewWindowBuilder::from_config(app.handle(), config)
+            .map_err(|error| format!("failed to prepare window {:?}: {error}", config.label))?
+            .build()
+            .map_err(|error| format!("failed to create window {:?}: {error}", config.label))?;
+    }
     Ok(())
 }
 

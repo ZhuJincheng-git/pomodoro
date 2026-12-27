@@ -380,7 +380,11 @@ the dialog.
 - A close request always hides the window to the tray; the tray menu's Quit item
   is the only way to exit the app. The minimize button performs a normal OS
   minimize.
-- The window is created hidden and shown after the first React paint (with a
+- The main and celebration windows are declared with `create: false`. Rust
+  loads and manages `AppState` first, then creates them, so a cold-login webview
+  cannot invoke `bootstrap` before the state exists; the shell also retries
+  transient handshake failures briefly before showing the fatal boot screen.
+  The window is created hidden and shown after the first React paint (with a
   Rust-side fallback timer) to avoid a white flash. Before showing, the shell
   calls `fitWindowToMonitor()`: when the logical work area is smaller than the
   configured window, the window is scaled down proportionally and centred.

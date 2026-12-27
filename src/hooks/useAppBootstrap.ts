@@ -16,6 +16,7 @@ import { ipc } from '@/api/ipc';
 import { isAutostartEnabled, setAutostart } from '@/api/system';
 import { fitWindowToMonitor, windowApi } from '@/api/window';
 import { audio, chimeForCompletion } from '@/lib/audio';
+import { bootstrapWithRetry } from '@/lib/bootstrapRetry';
 import { detectLanguage, detectTheme } from '@/lib/platform';
 import { handleUiCommand } from '@/lib/windowController';
 import { translate } from '@/i18n';
@@ -56,8 +57,16 @@ export function useAppBootstrap(): void {
 
     const boot = async (): Promise<void> => {
       try {
-        const payload = await ipc.bootstrap();
-        if (disposed) {
+        // Tauri creates its windows before the setup hook manages AppState; on
+        // a slow login the page can win that race. Retry briefly instead of
+        // showing the fatal boot screen (the state is normally ready in <1s).
+        const payload = await bootstrapWithRetry(() => ipc.bootstrap(), {
+          isCancelled: () => disposed,
+          onRetry: (error, attempt) => {
+            console.warn(`[bootstrap] attempt ${attempt} failed; retrying`, error);
+          },
+        });
+        if (disposed || !payload) {
           return;
         }
 
