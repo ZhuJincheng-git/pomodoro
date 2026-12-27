@@ -164,7 +164,7 @@ pnpm app:build
 pnpm gate
 ```
 
-当前测试基数为 **145** 个前端测试（23 个测试文件）与 **157** 个 Rust 单测，
+当前测试基数为 **149** 个前端测试（24 个测试文件）与 **157** 个 Rust 单测，
 `pnpm gate` 会全部运行。
 
 详细的 Windows 环境安装、macOS 构建说明、图标与截图生成、质量门禁与故障排查见
@@ -172,9 +172,9 @@ pnpm gate
 
 ## 下载与发布
 
-- **Windows**：`Orbit_1.1.0_x64-setup.exe`（当前用户安装，无需管理员权限）、
+- **Windows**：`Orbit_1.1.1_x64-setup.exe`（当前用户安装，无需管理员权限）、
   免安装的 `pomodoro.exe`（数据默认仍在系统用户目录），或真正便携的
-  `Orbit-1.1.0-portable.zip`（解压后运行 `pomodoro.exe`，数据保存在同目录
+  `Orbit-1.1.1-portable.zip`（解压后运行 `pomodoro.exe`，数据保存在同目录
   `data/`，整个文件夹可移动）；
 - **macOS（Apple Silicon / arm64）**：打开 `.dmg`，把 `Orbit.app` 拖入“应用程序”；
 - 产物未做代码签名：Windows 首次运行会出现 SmartScreen 提示，macOS 需要右键

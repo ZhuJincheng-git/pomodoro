@@ -4,6 +4,14 @@
 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.1] - 2026-12-27
+
+### Fixed
+
+- 开机自启动偶发出现“启动失败”页面：窗口改为在 Rust 托管应用状态之后再创建，
+  避免登录时前端先于状态初始化调用 `bootstrap`；前端首次握手同时增加短重试，
+  只有持续失败才显示错误页。
+
 ## [1.1.0] - 2026-12-19
 
 ### Added
@@ -229,6 +237,7 @@
   单值与单文档大小。
 - 工作区禁止 `unsafe` 代码（`unsafe_code = "deny"`）。
 
-[Unreleased]: https://github.com/ZhuJincheng-git/pomodoro/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/ZhuJincheng-git/pomodoro/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/ZhuJincheng-git/pomodoro/releases/tag/v1.1.1
 [1.1.0]: https://github.com/ZhuJincheng-git/pomodoro/releases/tag/v1.1.0
 [1.0.0]: https://github.com/ZhuJincheng-git/pomodoro/releases/tag/v1.0.0

@@ -195,7 +195,7 @@ pnpm app:build
 pnpm gate
 ```
 
-The suite currently has **145 frontend tests** (23 test files) and **157 Rust
+The suite currently has **149 frontend tests** (24 test files) and **157 Rust
 unit tests**, all run by `pnpm gate`.
 
 For detailed Windows/macOS setup, icon and screenshot generation, quality gates
@@ -203,9 +203,9 @@ and troubleshooting, see [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 
 ## Download & release
 
-- **Windows** — `Orbit_1.1.0_x64-setup.exe` (per-user install, no administrator
+- **Windows** — `Orbit_1.1.1_x64-setup.exe` (per-user install, no administrator
   rights), the portable `pomodoro.exe` (data remains in the default system user
-  folder), or the fully portable `Orbit-1.1.0-portable.zip`: extract it and run
+  folder), or the fully portable `Orbit-1.1.1-portable.zip`: extract it and run
   `pomodoro.exe`; data lives in the sibling `data/` folder and the whole folder
   can be moved.
 - **macOS (Apple Silicon / arm64)** — open the `.dmg` and drag `Orbit.app` into
